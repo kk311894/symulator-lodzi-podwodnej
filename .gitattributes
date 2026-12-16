@@ -1,2 +1,33 @@
-# Normalize EOL for all files that Git considers text files.
+# Normalize line endings across all platforms to LF
 * text=auto eol=lf
+
+# Source code and shaders
+*.gd text eol=lf linguist-language=GDScript
+*.glsl text eol=lf linguist-language=GLSL
+*.gdshader text eol=lf
+*.gdshaderinc text eol=lf
+
+# Godot project and scene files
+*.godot text eol=lf linguist-detectable=false
+*.tscn text eol=lf linguist-detectable=false
+*.tres text eol=lf linguist-detectable=false
+*.cfg text eol=lf linguist-detectable=false
+
+# Godot metadata sidecar files
+*.uid text eol=lf linguist-generated=true
+*.import text eol=lf linguist-generated=true
+
+# Other text files
+*.md text eol=lf
+*.cff text eol=lf
+
+# Common binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.otf binary
+*.svg text eol=lf

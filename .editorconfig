@@ -1,4 +1,30 @@
 root = true
 
+# Default settings for all files
 [*]
 charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# GDScript
+[*.gd]
+indent_style = tab
+indent_size = 4
+
+# Compute shaders and Godot shaders
+[*.{glsl,gdshader,gdshaderinc}]
+indent_style = space
+indent_size = 4
+
+# Godot-managed text formats
+[*.{godot,tscn,tres,cfg,import,uid}]
+trim_trailing_whitespace = false
+
+# Documentation and metadata files
+[*.{md,yml,yaml,cff,json}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

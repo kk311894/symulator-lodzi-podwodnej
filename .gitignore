@@ -1,3 +1,45 @@
-# Godot 4+ specific ignores
+# Godot 4.x specific ignores
 .godot/
+
+# Export credentials outside .godot/
+export_credentials.cfg
+
+# Local engine overrides
+override.cfg
+
+# Binary translations generated from CSV files
+*.translation
+
+# Android build template
 /android/
+
+# Exported builds and binaries
+/builds/
+/export/
+/exports/
+*.pck
+*.x86_64
+*.exe
+*.wasm
+
+# Temporary, log, and backup files
+*~
+*.swp
+*.swo
+*.tmp
+*.log
+*.bak
+.directory
+.Trash-*
+.nfs*
+
+# Editor-specific folders
+.vscode/
+.idea/
+*.code-workspace
+.env
+
+# Cross-platform OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
