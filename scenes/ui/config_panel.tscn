@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d4lsn0bvf75fo"]
 
-[ext_resource type="Script" uid="uid://8avxk27a1y7o" path="res://scripts/ui/config_panel.gd" id="1_cfg"]
+[ext_resource type="Script" uid="uid://8avxk27a1y7o" path="res://scripts/ui/config_panel.gd" id="1_eohmr"]
 
 [node name="ConfigPanel" type="PanelContainer" unique_id=72000344]
 custom_minimum_size = Vector2(350, 0)
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -350.0
 grow_horizontal = 0
-script = ExtResource("1_cfg")
+script = ExtResource("1_eohmr")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=89497520]
 layout_mode = 2
