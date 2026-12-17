@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://d4lsn0bvf75fo"]
+
+[ext_resource type="Script" uid="uid://8avxk27a1y7o" path="res://scripts/ui/config_panel.gd" id="1_cfg"]
+
+[node name="ConfigPanel" type="PanelContainer" unique_id=72000344]
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+grow_horizontal = 0
+script = ExtResource("1_cfg")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=89497520]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin" unique_id=962257028]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderLabel" type="Label" parent="Margin/RootVBox" unique_id=1745997782]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Konfiguracja symulatora"
+horizontal_alignment = 1
+
+[node name="HeaderSep" type="HSeparator" parent="Margin/RootVBox" unique_id=1924622324]
+layout_mode = 2
+
+[node name="SettingsScroll" type="ScrollContainer" parent="Margin/RootVBox" unique_id=2113621034]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ScrollMargin" type="MarginContainer" parent="Margin/RootVBox/SettingsScroll" unique_id=2050392197]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 8
+
+[node name="SectionsVBox" type="VBoxContainer" parent="Margin/RootVBox/SettingsScroll/ScrollMargin" unique_id=1264896882]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TerrainSection" type="VBoxContainer" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox" unique_id=977528113]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TerrainTitle" type="Label" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/TerrainSection" unique_id=110888596]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Ustawienia terenu"
+
+[node name="TerrainParams" type="VBoxContainer" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/TerrainSection" unique_id=1145019467]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Sep1" type="HSeparator" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox" unique_id=1403482846]
+layout_mode = 2
+
+[node name="BenchmarkSection" type="VBoxContainer" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox" unique_id=1066609905]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BenchmarkTitle" type="Label" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/BenchmarkSection" unique_id=1428328431]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Pomiary (Benchmark)"
+
+[node name="BenchmarkParams" type="VBoxContainer" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/BenchmarkSection" unique_id=780319484]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BenchmarkStatusLabel" type="Label" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/BenchmarkSection" unique_id=1596258535]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="FooterSep" type="HSeparator" parent="Margin/RootVBox" unique_id=1153584939]
+layout_mode = 2
+
+[node name="FooterVBox" type="VBoxContainer" parent="Margin/RootVBox" unique_id=1384550425]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ActionsRow" type="HBoxContainer" parent="Margin/RootVBox/FooterVBox" unique_id=285322614]
+layout_mode = 2
+
+[node name="GenerateTerrainButton" type="Button" parent="Margin/RootVBox/FooterVBox/ActionsRow" unique_id=1288657844]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Generuj teren"
+
+[node name="ActionsSep" type="HSeparator" parent="Margin/RootVBox/FooterVBox" unique_id=1904313843]
+layout_mode = 2
+
+[node name="ExploreButton" type="Button" parent="Margin/RootVBox/FooterVBox" unique_id=930069884]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "Tryb eksploracji"
+
+[node name="ResetDefaultsButton" type="Button" parent="Margin/RootVBox/FooterVBox" unique_id=1250273832]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Przywróć domyślne ustawienia"
