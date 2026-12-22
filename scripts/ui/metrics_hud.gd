@@ -42,7 +42,7 @@ func update_metrics(snapshot: Dictionary) -> void:
 		driver_label.text = "Sterownik: Vulkan | VSync: %s" % vsync_text
 		driver_label.remove_theme_color_override("font_color")
 	else:
-		driver_label.text = "UWAGA! Sterownik: %s (zalecany Vulkan) | VSync: %s" % [driver, vsync_text]
+		driver_label.text = "Sterownik: %s (zalecany Vulkan) | VSync: %s" % [driver, vsync_text]
 		driver_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.35))
 
 

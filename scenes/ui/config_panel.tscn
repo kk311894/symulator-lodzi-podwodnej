@@ -25,7 +25,7 @@ theme_override_constants/separation = 8
 
 [node name="HeaderLabel" type="Label" parent="Margin/RootVBox" unique_id=1745997782]
 layout_mode = 2
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 24
 text = "Konfiguracja symulatora"
 horizontal_alignment = 1
 
@@ -53,7 +53,7 @@ theme_override_constants/separation = 6
 
 [node name="TerrainTitle" type="Label" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/TerrainSection" unique_id=110888596]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 20
 text = "Ustawienia terenu"
 
 [node name="TerrainParams" type="VBoxContainer" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/TerrainSection" unique_id=1145019467]
@@ -70,8 +70,8 @@ theme_override_constants/separation = 6
 
 [node name="BenchmarkTitle" type="Label" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/BenchmarkSection" unique_id=1428328431]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Pomiary (Benchmark)"
+theme_override_font_sizes/font_size = 20
+text = "Ustawienia i testy"
 
 [node name="BenchmarkParams" type="VBoxContainer" parent="Margin/RootVBox/SettingsScroll/ScrollMargin/SectionsVBox/BenchmarkSection" unique_id=780319484]
 unique_name_in_owner = true

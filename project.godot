@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Symulator łodzi podwodnej"
+run/main_scene="uid://cw7ryiyi8ublh"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

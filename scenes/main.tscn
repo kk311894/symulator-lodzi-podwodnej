@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cw7ryiyi8ublh"]
+
+[ext_resource type="Script" uid="uid://bnhsgx3ldyipt" path="res://scripts/core/app_controller.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dbunj4mgqvlcy" path="res://scripts/core/metrics_collector.gd" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cbmj0s16dawin" path="res://scenes/ui/metrics_hud.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://d4lsn0bvf75fo" path="res://scenes/ui/config_panel.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bhs7wam23o1hm" path="res://scenes/ui/exploration_menu.tscn" id="5_tefeu"]
+
+[node name="Main" type="Node" unique_id=1560797883]
+script = ExtResource("1_o5qli")
+
+[node name="MetricsCollector" type="Node" parent="." unique_id=2039482203]
+unique_name_in_owner = true
+script = ExtResource("2_0wfyh")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=836400717]
+
+[node name="MetricsHud" parent="UILayer" unique_id=1388984888 instance=ExtResource("3_sugp2")]
+unique_name_in_owner = true
+
+[node name="ConfigPanel" parent="UILayer" unique_id=72000344 instance=ExtResource("4_tbgi4")]
+unique_name_in_owner = true
+
+[node name="ExplorationMenu" parent="UILayer" unique_id=908716781 instance=ExtResource("5_tefeu")]
+unique_name_in_owner = true

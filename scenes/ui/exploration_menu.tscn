@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bhs7wam23o1hm"]
+
+[ext_resource type="Script" uid="uid://bkn6awjqoiw0c" path="res://scripts/ui/exploration_menu.gd" id="1_sc4a2"]
+
+[node name="ExplorationMenu" type="Control" unique_id=908716781]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sc4a2")
+
+[node name="DimBackdrop" type="ColorRect" parent="." unique_id=1517644356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.04, 0.08, 0.48)
+
+[node name="CenterBox" type="CenterContainer" parent="." unique_id=1685864900]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CenterBox" unique_id=981453550]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterBox/MenuPanel" unique_id=1950261760]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/MenuPanel/Margin" unique_id=1276648119]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="CenterBox/MenuPanel/Margin/VBox" unique_id=1488776928]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="CenterBox/MenuPanel/Margin/VBox" unique_id=1964612365]
+layout_mode = 2
+
+[node name="ControlsLabel" type="Label" parent="CenterBox/MenuPanel/Margin/VBox" unique_id=1710543232]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="Sep2" type="HSeparator" parent="CenterBox/MenuPanel/Margin/VBox" unique_id=1480155613]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="CenterBox/MenuPanel/Margin/VBox" unique_id=1823133044]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+
+[node name="ReturnConfigButton" type="Button" parent="CenterBox/MenuPanel/Margin/VBox" unique_id=236261510]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
