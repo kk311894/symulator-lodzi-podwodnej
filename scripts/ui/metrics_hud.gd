@@ -4,7 +4,7 @@ extends PanelContainer
 ## and exploration modes.
 
 # Bottom hint line shown depending on the active application mode.
-const HINT_CONFIG := "[F1] Ukryj/pokaż HUD"
+const HINT_CONFIG := "[LPM] Obrót | [PPM/ŚPM] Przesuwanie | [Kółko] Zbliżenie | [F1] Ukryj/pokaż HUD"
 const HINT_EXPLORATION := "[Esc] Menu | [F1] Ukryj/pokaż HUD"
 
 # Scene label references.

@@ -8,6 +8,7 @@ extends PanelContainer
 signal parameter_changed(property_name: String, new_value: Variant, live_update: bool)
 signal generate_terrain_requested()
 signal exploration_requested()
+signal reset_camera_requested()
 signal reset_defaults_requested()
 
 # Scene node references resolved when the node enters the scene tree.
@@ -17,6 +18,7 @@ signal reset_defaults_requested()
 @onready var generate_terrain_button: Button = %GenerateTerrainButton
 @onready var benchmark_status_label: Label = %BenchmarkStatusLabel
 @onready var explore_button: Button = %ExploreButton
+@onready var reset_camera_button: Button = %ResetCameraButton
 @onready var reset_defaults_button: Button = %ResetDefaultsButton
 
 # Helper responsible for building and syncing parameter widgets.
@@ -25,9 +27,14 @@ var _config: SimulationConfig
 
 
 func _ready() -> void:
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.16, 0.21, 0.27, 0.95)
+	add_theme_stylebox_override("panel", bg)
+
 	# Forward button clicks to signals.
 	generate_terrain_button.pressed.connect(func() -> void: generate_terrain_requested.emit())
 	explore_button.pressed.connect(func() -> void: exploration_requested.emit())
+	reset_camera_button.pressed.connect(func() -> void: reset_camera_requested.emit())
 	reset_defaults_button.pressed.connect(func() -> void: reset_defaults_requested.emit())
 
 

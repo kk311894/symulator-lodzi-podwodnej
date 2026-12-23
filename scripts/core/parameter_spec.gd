@@ -7,6 +7,7 @@ extends RefCounted
 # Supported UI widget types rendered by ParameterBuilder.
 enum ControlKind {
 	INT,
+	FLOAT,
 	BOOL,
 	OPTION,
 }
@@ -51,6 +52,32 @@ static func make_int(
 	spec.min_value = float(p_min)
 	spec.max_value = float(p_max)
 	spec.step = float(p_step)
+	spec.suffix = p_suffix
+	spec.live_update = p_live
+	spec.tooltip = p_tooltip
+	return spec
+
+
+## Creates a specification for a floating-point SpinBox control.
+static func make_float(
+	p_section: String,
+	p_property: String,
+	p_label: String,
+	p_min: float,
+	p_max: float,
+	p_step: float = 0.1,
+	p_suffix: String = "",
+	p_live: bool = true,
+	p_tooltip: String = ""
+) -> ParameterSpec:
+	var spec := ParameterSpec.new()
+	spec.section = p_section
+	spec.property_name = p_property
+	spec.label = p_label
+	spec.kind = ControlKind.FLOAT
+	spec.min_value = p_min
+	spec.max_value = p_max
+	spec.step = p_step
 	spec.suffix = p_suffix
 	spec.live_update = p_live
 	spec.tooltip = p_tooltip

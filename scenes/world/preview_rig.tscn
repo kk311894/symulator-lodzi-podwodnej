@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://d0m8i6bexk7gf"]
+
+[ext_resource type="Script" uid="uid://va6sorpho86r" path="res://scripts/world/preview_rig.gd" id="1_rihyk"]
+[ext_resource type="Script" uid="uid://dhjy3o3m748dn" path="res://scripts/world/volume_bounds_gizmo.gd" id="2_8fpvm"]
+
+[sub_resource type="Environment" id="Environment_8fpvm"]
+background_mode = 1
+background_color = Color(0.04, 0.11, 0.17, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.26, 0.44, 0.56, 1)
+ambient_light_energy = 0.9
+
+[node name="PreviewRig" type="Node3D" unique_id=599893621]
+script = ExtResource("1_rihyk")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1806177014]
+environment = SubResource("Environment_8fpvm")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1436328859]
+transform = Transform3D(0.90630776, -0.34618863, 0.24240388, 0, 0.57357645, 0.81915206, -0.42261827, -0.74240386, 0.5198368, 0, 0, 0)
+light_color = Color(0.95, 0.98, 1, 1)
+light_energy = 1.15
+
+[node name="FillLight" type="DirectionalLight3D" parent="." unique_id=939480518]
+transform = Transform3D(-0.8660254, 0.26495966, -0.4240241, 0, 0.8480481, 0.52991927, 0.50000006, 0.45892355, -0.73443115, 0, 0, 0)
+light_color = Color(0.78, 0.9, 0.98, 1)
+light_energy = 0.72
+
+[node name="VolumeBounds" type="MeshInstance3D" parent="." unique_id=1371002909]
+unique_name_in_owner = true
+script = ExtResource("2_8fpvm")
+
+[node name="OrbitPivot" type="Node3D" parent="." unique_id=1642694751]
+unique_name_in_owner = true
+
+[node name="PreviewCamera" type="Camera3D" parent="OrbitPivot" unique_id=335147760]
+unique_name_in_owner = true
+current = true
+far = 2000.0

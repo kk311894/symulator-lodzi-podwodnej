@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bnhsgx3ldyipt" path="res://scripts/core/app_controller.gd" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://dbunj4mgqvlcy" path="res://scripts/core/metrics_collector.gd" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cbmj0s16dawin" path="res://scenes/ui/metrics_hud.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://d0m8i6bexk7gf" path="res://scenes/world/preview_rig.tscn" id="3_tefeu"]
 [ext_resource type="PackedScene" uid="uid://d4lsn0bvf75fo" path="res://scenes/ui/config_panel.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bhs7wam23o1hm" path="res://scenes/ui/exploration_menu.tscn" id="5_tefeu"]
 
@@ -12,6 +13,9 @@ script = ExtResource("1_o5qli")
 [node name="MetricsCollector" type="Node" parent="." unique_id=2039482203]
 unique_name_in_owner = true
 script = ExtResource("2_0wfyh")
+
+[node name="PreviewRig" parent="." unique_id=599893621 instance=ExtResource("3_tefeu")]
+unique_name_in_owner = true
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=836400717]
 

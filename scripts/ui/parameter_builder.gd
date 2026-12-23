@@ -23,7 +23,9 @@ func build_section(
 	for spec in specs:
 		match spec.kind:
 			ParameterSpec.ControlKind.INT:
-				_add_int_row(container, spec, config, on_value_changed)
+				_add_spinbox_row(container, spec, config, true, on_value_changed)
+			ParameterSpec.ControlKind.FLOAT:
+				_add_spinbox_row(container, spec, config, false, on_value_changed)
 			ParameterSpec.ControlKind.BOOL:
 				_add_checkbox_row(container, spec, config, on_value_changed)
 			ParameterSpec.ControlKind.OPTION:
@@ -40,11 +42,12 @@ func sync_from_config(config: SimulationConfig) -> void:
 	_syncing = false
 
 
-## Creates a horizontal row with a Label on the left and an integer SpinBox on the right.
-func _add_int_row(
+## Creates a horizontal row with a Label on the left and an int/float SpinBox on the right.
+func _add_spinbox_row(
 	parent: VBoxContainer,
 	spec: ParameterSpec,
 	config: SimulationConfig,
+	is_int: bool,
 	on_value_changed: Callable
 ) -> void:
 	var row := HBoxContainer.new()
@@ -62,7 +65,7 @@ func _add_int_row(
 	spin.min_value = spec.min_value
 	spin.max_value = spec.max_value
 	spin.step = spec.step
-	spin.rounded = true
+	spin.rounded = is_int
 	spin.suffix = spec.suffix
 	spin.custom_minimum_size = Vector2(118.0, 0.0)
 	spin.value = float(config.get(spec.property_name))
@@ -70,9 +73,13 @@ func _add_int_row(
 	spin.value_changed.connect(func(val: float) -> void:
 		if _syncing:
 			return
-		var int_val: int = int(round(val))
-		config.set(spec.property_name, int_val)
-		on_value_changed.call(spec, int_val)
+		var typed_val: Variant
+		if is_int:
+			typed_val = int(round(val))
+		else:
+			typed_val = val
+		config.set(spec.property_name, typed_val)
+		on_value_changed.call(spec, typed_val)
 	)
 	row.add_child(spin)
 	parent.add_child(row)

@@ -11,13 +11,18 @@ const BACKEND_GPU_CS := "gpu_cs"
 const SECTION_TERRAIN := "terrain"
 const SECTION_BENCHMARK := "benchmark"
 
-# Allowed voxel grid bounds along a single axis.
+# Allowed voxel grid bounds along a single axis and voxel scale.
 const MIN_TERRAIN_AXIS := 8
 const MAX_TERRAIN_AXIS := 1024
+const MIN_VOXEL_SCALE := 0.25
+const MAX_VOXEL_SCALE := 8.0
 
 # --- Terrain ---
 @export var terrain_backend: String = BACKEND_GPU_CS
 @export var terrain_size_x: int = 256
+@export var terrain_size_y: int = 192
+@export var terrain_size_z: int = 256
+@export var voxel_scale: float = 1.0
 
 # --- Benchmark ---
 @export var vsync_enabled: bool = false
@@ -27,7 +32,19 @@ const MAX_TERRAIN_AXIS := 1024
 func reset_to_defaults() -> void:
 	terrain_backend = BACKEND_GPU_CS
 	terrain_size_x = 256
+	terrain_size_y = 192
+	terrain_size_z = 256
+	voxel_scale = 1.0
 	vsync_enabled = false
+
+
+## Returns the physical bounding-box size of the voxel grid.
+func get_world_size() -> Vector3:
+	return Vector3(
+		float(terrain_size_x) * voxel_scale,
+		float(terrain_size_y) * voxel_scale,
+		float(terrain_size_z) * voxel_scale
+	)
 
 
 ## Converts an internal backend ID into a human-readable UI label.
@@ -60,9 +77,24 @@ static func get_parameter_specs() -> Array[ParameterSpec]:
 			"Wybór jednostki wykonującej algorytm Marching Cubes wraz z szumem Simplex."
 		),
 		ParameterSpec.make_int(
-			SECTION_TERRAIN, "terrain_size_x", "Rozmiar siatki X",
+			SECTION_TERRAIN, "terrain_size_x", "Szerokość terenu (oś X)",
 			MIN_TERRAIN_AXIS, MAX_TERRAIN_AXIS, 8, " woks.", true,
-			"Liczba wokseli wzdłuż osi X (maks. 1024)."
+			"Liczba wokseli wzdłuż osi X (%d–%d)." % [MIN_TERRAIN_AXIS, MAX_TERRAIN_AXIS]
+		),
+		ParameterSpec.make_int(
+			SECTION_TERRAIN, "terrain_size_y", "Wysokość terenu (oś Y)",
+			MIN_TERRAIN_AXIS, MAX_TERRAIN_AXIS, 8, " woks.", true,
+			"Liczba wokseli wzdłuż osi Y (%d–%d)." % [MIN_TERRAIN_AXIS, MAX_TERRAIN_AXIS]
+		),
+		ParameterSpec.make_int(
+			SECTION_TERRAIN, "terrain_size_z", "Długość terenu (oś Z)",
+			MIN_TERRAIN_AXIS, MAX_TERRAIN_AXIS, 8, " woks.", true,
+			"Liczba wokseli wzdłuż osi Z (%d–%d)." % [MIN_TERRAIN_AXIS, MAX_TERRAIN_AXIS]
+		),
+		ParameterSpec.make_float(
+			SECTION_TERRAIN, "voxel_scale", "Rozmiar woksela",
+			MIN_VOXEL_SCALE, MAX_VOXEL_SCALE, 0.25, " m", true,
+			"Rozmiar pojedynczego woksela w metrach (%.2f–%.1f m)." % [MIN_VOXEL_SCALE, MAX_VOXEL_SCALE]
 		),
 
 		# --- Benchmark ---

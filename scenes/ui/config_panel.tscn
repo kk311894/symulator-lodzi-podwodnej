@@ -95,9 +95,11 @@ theme_override_constants/separation = 6
 
 [node name="ActionsRow" type="HBoxContainer" parent="Margin/RootVBox/FooterVBox" unique_id=285322614]
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="GenerateTerrainButton" type="Button" parent="Margin/RootVBox/FooterVBox/ActionsRow" unique_id=1288657844]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Generuj teren"
@@ -111,7 +113,20 @@ custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 text = "Tryb eksploracji"
 
-[node name="ResetDefaultsButton" type="Button" parent="Margin/RootVBox/FooterVBox" unique_id=1250273832]
-unique_name_in_owner = true
+[node name="FooterActionsRow" type="HBoxContainer" parent="Margin/RootVBox/FooterVBox" unique_id=1299304425]
 layout_mode = 2
-text = "Przywróć domyślne ustawienia"
+theme_override_constants/separation = 6
+
+[node name="ResetCameraButton" type="Button" parent="Margin/RootVBox/FooterVBox/FooterActionsRow" unique_id=1401570489]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset kamery"
+
+[node name="ResetDefaultsButton" type="Button" parent="Margin/RootVBox/FooterVBox/FooterActionsRow" unique_id=616402278]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ustawienia domyślne"
